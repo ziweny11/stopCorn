@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "stopCorn",
+  "version": "1.0",
+  "description": "A tool to help quit porn addiction",
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["config.js", "utils.js", "timer.js", "ui.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["imgs/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+} 
